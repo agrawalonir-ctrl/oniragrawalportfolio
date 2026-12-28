@@ -536,3 +536,43 @@ body{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
  .reveal{transition:none}
 }
+
+
+/* Personal hiring proposition — confident, specific, and grounded in experience */
+.why-hire{padding:58px 5vw 112px;background:#f5f2e9;color:#102b59}
+.why-hire-intro{max-width:1350px;margin:100px auto 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:end}
+.why-hire-intro .display{font-size:clamp(62px,9vw,128px)}
+.why-hire-intro .display span{color:#2859d9}
+.why-hire-lede{max-width:470px;margin:0 0 10px;font-size:clamp(19px,2.2vw,28px);line-height:1.48;letter-spacing:-.035em;font-weight:500}
+.hire-grid{max-width:1450px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #102b5940;border-bottom:1px solid #102b5940}
+.hire-card{min-height:300px;padding:25px 22px 24px;border-right:1px solid #102b592b;display:flex;flex-direction:column;transition:background .3s,color .3s,transform .3s}
+.hire-card:first-child{border-left:1px solid #102b592b}
+.hire-card:hover{background:#102b59;color:#fff;transform:translateY(-5px)}
+.hire-number{font-size:8px;letter-spacing:.14em;color:#2859d9}
+.hire-card:hover .hire-number,.hire-card:hover .hire-proof{color:#d9f36f}
+.hire-card h3{font:clamp(23px,2.2vw,31px)/1.05 var(--display);letter-spacing:-.055em;margin:48px 0 15px}
+.hire-card p{font-size:12px;line-height:1.85;color:#52617a;margin:0 0 24px}
+.hire-card:hover p{color:#e0e7f4}
+.hire-proof{font:7px/1.6 var(--mono);letter-spacing:.08em;color:#2859d9;margin-top:auto}
+.hire-bottom{max-width:1450px;margin:35px auto 0;padding-top:20px;border-top:1px solid #102b5930;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.hire-bottom p{font-size:14px;font-weight:600;margin:0}
+.hire-bottom a{font:9px var(--mono);letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #102b59;padding:12px 0;color:#102b59}
+.hire-bottom a b{font-size:17px;margin-left:18px;color:#2859d9}
+@media(max-width:900px){
+ .why-hire-intro{grid-template-columns:1fr;gap:28px;margin:65px auto 38px}
+ .hire-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hire-card{min-height:260px;border-bottom:1px solid #102b592b}
+ .hire-card:nth-child(3){border-left:1px solid #102b592b}
+}
+@media(max-width:560px){
+ .why-hire{padding:38px 5vw 76px}
+ .why-hire-intro{margin:55px auto 30px;gap:22px}
+ .why-hire-intro .display{font-size:clamp(54px,14vw,78px)}
+ .why-hire-lede{font-size:19px}
+ .hire-grid{grid-template-columns:1fr}
+ .hire-card,.hire-card:first-child,.hire-card:nth-child(3){min-height:0;padding:22px 18px;border-left:1px solid #102b592b;border-right:1px solid #102b592b}
+ .hire-card h3{font-size:26px;margin:28px 0 12px}
+ .hire-card p{font-size:12px}
+ .hire-bottom{align-items:flex-start;flex-direction:column;gap:14px}
+ .hire-bottom p{font-size:13px;line-height:1.6}
+}

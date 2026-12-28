@@ -303,3 +303,9 @@ a,button{touch-action:manipulation}
  .reveal{opacity:1;transform:none;will-change:auto}
 }
 @media(hover:none){.service-card:hover,.work-card:hover{transform:none;box-shadow:none}.button-dark:hover{transform:none}}
+
+
+/* Clean featured reel: no promotional overlay */
+.video-hint,.video-pulse{display:none!important}
+.reel-video-wrap{background:#080d18}
+.featured-video{display:block;width:100%;height:auto;max-height:min(78vh,820px);object-fit:contain}

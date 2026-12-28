@@ -13,7 +13,28 @@
 <div class="noise" aria-hidden="true"></div>
 <header class="nav">
   <a class="brand" href="#top">OA<span>®</span></a>
-  <nav id="main-nav"><a href="#services">WHAT I DO</a><a href="#work">SELECTED WORK</a><a href="#why-hire">WHY HIRE ME</a><a href="#about">ABOUT</a><a href="#contact">LET’S TALK</a></nav>
+  <nav id="main-nav" aria-label="Main navigation">
+    <div class="nav-group">
+      <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="menu-explore">EXPLORE <span aria-hidden="true">⌄</span></button>
+      <div class="nav-dropdown" id="menu-explore">
+        <a href="#about"><b>01</b> About me</a>
+        <a href="#work"><b>02</b> Selected work</a>
+        <a href="#reel"><b>03</b> Featured reel</a>
+        <a href="#experience"><b>04</b> Experience & education</a>
+        <a href="resume.html"><b>05</b> View resume <span>↗</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="menu-focus">MY FOCUS <span aria-hidden="true">⌄</span></button>
+      <div class="nav-dropdown" id="menu-focus">
+        <a href="#why-hire"><b>01</b> Why work with me</a>
+        <a href="#experience"><b>02</b> Skills & capabilities</a>
+        <a href="#work"><b>03</b> Case studies</a>
+        <a href="#contact"><b>04</b> Discuss an opportunity</a>
+      </div>
+    </div>
+    <a class="nav-direct" href="#contact">LET’S TALK <span>↗</span></a>
+  </nav>
   <a class="nav-cta" href="https://wa.me/919826061222?text=Hello%20Onir%2C%20I%20visited%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20an%20opportunity%20or%20collaboration.%20When%20would%20be%20a%20good%20time%20to%20talk%3F" target="_blank" rel="noreferrer">LET’S TALK <span>↗</span></a>
   <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
 </header>

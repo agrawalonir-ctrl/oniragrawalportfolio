@@ -1,15 +1,64 @@
 const nav=document.querySelector('#main-nav');
 const menu=document.querySelector('.menu-toggle');
+const dropToggles=[...document.querySelectorAll('.nav-drop-toggle')];
+
+const closeDropdowns=(except=null)=>{
+  dropToggles.forEach(button=>{
+    if(button!==except){
+      button.setAttribute('aria-expanded','false');
+      button.closest('.nav-group')?.classList.remove('is-open');
+    }
+  });
+};
+dropToggles.forEach(button=>{
+  button.addEventListener('click',event=>{
+    event.stopPropagation();
+    const willOpen=button.getAttribute('aria-expanded')!=='true';
+    closeDropdowns(button);
+    button.setAttribute('aria-expanded',String(willOpen));
+    button.closest('.nav-group')?.classList.toggle('is-open',willOpen);
+  });
+  button.addEventListener('keydown',event=>{
+    if(event.key==='ArrowDown'){
+      event.preventDefault();
+      button.setAttribute('aria-expanded','true');
+      button.closest('.nav-group')?.classList.add('is-open');
+      button.nextElementSibling?.querySelector('a')?.focus();
+    }
+  });
+});
 menu?.addEventListener('click',()=>{
   const open=nav.classList.toggle('open');
   menu.setAttribute('aria-expanded',String(open));
   menu.textContent=open?'×':'☰';
+  if(!open)closeDropdowns();
 });
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   nav.classList.remove('open');
   menu?.setAttribute('aria-expanded','false');
   if(menu)menu.textContent='☰';
+  closeDropdowns();
 }));
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.nav-group'))closeDropdowns();
+  if(nav?.classList.contains('open') && !nav.contains(event.target) && !menu?.contains(event.target)){
+    nav.classList.remove('open');
+    menu?.setAttribute('aria-expanded','false');
+    if(menu)menu.textContent='☰';
+    closeDropdowns();
+  }
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    closeDropdowns();
+    if(nav?.classList.contains('open')){
+      nav.classList.remove('open');
+      menu?.setAttribute('aria-expanded','false');
+      if(menu)menu.textContent='☰';
+      menu?.focus();
+    }
+  }
+});
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealEls=document.querySelectorAll('.reveal');

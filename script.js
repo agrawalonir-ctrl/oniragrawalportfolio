@@ -55,3 +55,34 @@ window.addEventListener('load',()=>{
       scrollTrigger:{trigger:el,start:'top 94%',once:true}});
   });
 });
+
+
+// Count-up figures: animate once when the case-study metrics enter the viewport.
+const countEls=document.querySelectorAll('[data-count]');
+const formatCount=(value,el)=>{
+  const decimals=Number(el.dataset.decimals||0);
+  const formatted=decimals?value.toFixed(decimals):Math.round(value).toLocaleString('en-IN');
+  return (el.dataset.prefix||'')+formatted+(el.dataset.suffix||'');
+};
+const runCount=el=>{
+  if(el.dataset.counted)return;
+  el.dataset.counted='true';
+  const target=Number(el.dataset.count);
+  if(reduceMotion){el.textContent=formatCount(target,el);return;}
+  const duration=1500;
+  const start=performance.now();
+  const tick=now=>{
+    const progress=Math.min((now-start)/duration,1);
+    const eased=1-Math.pow(1-progress,3);
+    el.textContent=formatCount(target*eased,el);
+    if(progress<1)requestAnimationFrame(tick);
+    else el.textContent=formatCount(target,el);
+  };
+  requestAnimationFrame(tick);
+};
+if('IntersectionObserver' in window){
+  const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){runCount(entry.target);countObserver.unobserve(entry.target);}
+  }),{threshold:.55});
+  countEls.forEach(el=>countObserver.observe(el));
+}else countEls.forEach(runCount);

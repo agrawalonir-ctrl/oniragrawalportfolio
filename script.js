@@ -61,7 +61,8 @@ window.addEventListener('load',()=>{
 const countEls=document.querySelectorAll('[data-count]');
 const formatCount=(value,el)=>{
   const decimals=Number(el.dataset.decimals||0);
-  const formatted=decimals?value.toFixed(decimals):Math.round(value).toLocaleString('en-IN');
+  const rounded=decimals?value.toFixed(decimals):Math.round(value).toLocaleString('en-IN');
+  const formatted=el.dataset.pad?String(Math.round(value)).padStart(Number(el.dataset.pad),'0'):rounded;
   return (el.dataset.prefix||'')+formatted+(el.dataset.suffix||'');
 };
 const runCount=el=>{

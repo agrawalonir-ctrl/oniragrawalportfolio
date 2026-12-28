@@ -576,3 +576,76 @@ body{background:var(--paper);color:var(--ink)}
  .hire-bottom{align-items:flex-start;flex-direction:column;gap:14px}
  .hire-bottom p{font-size:13px;line-height:1.6}
 }
+
+
+/* Charming details: warm editorial polish, playful motion and tactile interactions */
+::selection{background:#d9f36f;color:#102b59}
+html{scroll-padding-top:96px}
+body{background-image:radial-gradient(rgba(16,43,89,.035) .65px,transparent .65px);background-size:8px 8px}
+.charm-ribbon{
+ overflow:hidden;position:relative;background:#d9f36f;color:#102b59;
+ padding:17px 0;border-top:1px solid #102b5920;border-bottom:1px solid #102b5920;
+ transform:rotate(-1deg) scale(1.02);margin:4px 0 10px;
+}
+.charm-track{display:flex;align-items:center;justify-content:flex-start;gap:34px;width:max-content;white-space:nowrap;animation:charmMarquee 34s linear infinite}
+.charm-track span{font:10px var(--mono);letter-spacing:.16em;font-weight:500}
+.charm-track b{font-size:18px;color:#2859d9}
+@keyframes charmMarquee{to{transform:translateX(-50%)}}
+.hero-art-frame{isolation:isolate}
+.hero-art-frame:before{
+ content:"";position:absolute;z-index:0;width:240px;height:240px;left:-115px;bottom:-125px;
+ border:1px solid rgba(255,255,255,.24);border-radius:50%;
+ box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);
+}
+.hero-art-frame:after{
+ content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+ background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);
+ transform:translateX(-110%);animation:artShimmer 8s ease-in-out infinite;
+}
+@keyframes artShimmer{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+.hero-art-type{z-index:2;text-shadow:0 7px 24px rgba(0,0,0,.12)}
+.shape-a{animation:shapeDrift 9s ease-in-out infinite alternate}
+.shape-b{animation:shapeOrbit 18s linear infinite}
+@keyframes shapeDrift{to{transform:rotate(-17deg) translate(-10px,14px) scale(1.04)}}
+@keyframes shapeOrbit{to{transform:rotate(155deg)}}
+.status-dot{box-shadow:0 0 0 5px rgba(91,155,112,.12),0 0 18px rgba(91,155,112,.28)}
+.button-dark,.nav-cta,.hire-bottom a,.case-end-note a{position:relative;overflow:hidden}
+.button-dark:after,.nav-cta:after{
+ content:"";position:absolute;top:-60%;left:-45%;width:30%;height:220%;background:rgba(255,255,255,.22);
+ transform:rotate(22deg) translateX(-220%);transition:transform .65s ease;pointer-events:none;
+}
+.button-dark:hover:after,.nav-cta:hover:after{transform:rotate(22deg) translateX(650%)}
+.case-study,.hire-card,.work-card,.service-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s,color .35s}
+.case-study:hover{transform:translateY(-4px);box-shadow:0 32px 85px rgba(16,43,89,.12)}
+.hire-card{position:relative;overflow:hidden}
+.hire-card:after{
+ content:"";position:absolute;width:120px;height:120px;border:1px solid currentColor;border-radius:50%;
+ right:-75px;top:-75px;opacity:0;transition:opacity .35s,transform .5s;
+}
+.hire-card:hover:after{opacity:.22;transform:scale(1.8)}
+.timeline-item.current{position:relative}
+.timeline-item.current:before{content:"";position:absolute;left:-1px;top:34px;bottom:34px;width:3px;background:var(--acid);border-radius:3px}
+.approach{position:relative;overflow:hidden}
+.approach:before,.approach:after{content:"✳";position:absolute;color:rgba(16,43,89,.08);font-size:clamp(100px,18vw,260px);line-height:1;pointer-events:none}
+.approach:before{left:-45px;top:-50px}
+.approach:after{right:-50px;bottom:-75px}
+.approach>*{position:relative;z-index:1}
+.contact{position:relative}
+.contact:before{content:"";position:absolute;right:-150px;top:80px;width:400px;height:400px;border:1px solid rgba(255,255,255,.1);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02);pointer-events:none}
+.contact>*{position:relative;z-index:1}
+a:focus-visible,button:focus-visible{outline:3px solid #2859d9;outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+ .case-visual,.hero-art-frame{transition:filter .4s ease}
+ .case-study:hover .case-visual{filter:saturate(1.08)}
+ .hero-visual:hover .hero-art-frame{filter:saturate(1.12)}
+}
+@media(max-width:800px){
+ .charm-ribbon{padding:14px 0;margin-top:0}
+ .charm-track{gap:24px;animation-duration:28s}
+ .charm-track span{font-size:8px}
+ .hero-art-frame:after{animation:none}
+ .contact:before{width:240px;height:240px;right:-130px;top:120px}
+}
+@media(prefers-reduced-motion:reduce){
+ .charm-track,.hero-art-frame:after,.shape-a,.shape-b{animation:none!important}
+}

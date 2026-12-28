@@ -341,3 +341,34 @@ a,button{touch-action:manipulation}
 .featured-video{display:block;background:#000!important;object-fit:contain}
 @media(max-width:800px){.hero-art-frame{height:clamp(330px,95vw,480px);min-height:0}.hero-visual-art{max-width:440px}}
 @media(max-width:560px){.hero-visual-art{width:calc(100% - 14px)}.hero-art-frame{height:clamp(300px,88vw,410px);padding:16px}.hero-art-type{font-size:clamp(54px,14vw,78px)}.hero-art-top,.hero-art-bottom{font-size:6px}.hero-art-bottom{left:16px;right:16px;bottom:16px}}
+
+
+/* High-visibility mobile header CTA */
+.nav-cta{
+  background:var(--acid)!important;
+  color:var(--ink)!important;
+  border:2px solid var(--ink)!important;
+  border-radius:999px;
+  min-height:50px!important;
+  padding:14px 22px!important;
+  font-size:10px!important;
+  font-weight:700;
+  letter-spacing:.09em;
+  box-shadow:0 5px 0 var(--ink),0 10px 22px #132f6126;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.nav-cta span{font-size:14px;margin-left:12px}
+.nav-cta:hover,.nav-cta:focus-visible{
+  background:#fff!important;
+  color:var(--ink)!important;
+  transform:translateY(-2px);
+  box-shadow:0 7px 0 var(--ink),0 13px 24px #132f6130;
+}
+.nav-cta:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+@media(max-width:800px){
+  .nav-cta{min-height:48px!important;padding:13px 18px!important;font-size:9px!important}
+  .nav-cta span{font-size:14px;margin-left:10px}
+}
+@media(max-width:560px){
+  .nav-cta{min-height:48px!important;padding:12px 16px!important;font-size:8px!important;letter-spacing:.06em}
+}

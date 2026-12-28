@@ -24,22 +24,31 @@ document.documentElement.dataset.motion='ready';
 
 const video=document.querySelector('[data-scroll-video]');
 const videoWrap=video?.closest('.reel-video-wrap');
-// Request autoplay with sound. Browsers may block audible autoplay until
-// the visitor interacts; native controls remain available as the fallback.
+// Start the reel when it enters the viewport and pause it when the visitor scrolls away.
+// Muted autoplay is required by iOS, Android and most desktop browser policies.
 if(video){
-  video.muted=false;
-  video.defaultMuted=false;
+  video.muted=true;
+  video.defaultMuted=true;
+  video.playsInline=true;
   video.volume=1;
-  const attemptPlay=()=>{
-    const result=video.play();
-    if(result?.catch)result.catch(()=>{
-      // Do not force mute: let the visitor start playback with sound.
-      video.controls=true;
-    });
+  const playInView=()=>{
+    const attempt=video.play();
+    if(attempt?.catch)attempt.catch(()=>{});
   };
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',attemptPlay,{once:true});
-  }else attemptPlay();
+  if('IntersectionObserver' in window){
+    const videoObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting && entry.intersectionRatio>=0.5){
+          playInView();
+        }else if(!entry.isIntersecting){
+          video.pause();
+        }
+      });
+    },{threshold:[0,0.5,0.75]});
+    videoObserver.observe(video);
+  }else{
+    playInView();
+  }
   video.addEventListener('play',()=>videoWrap?.classList.add('is-playing'));
   video.addEventListener('pause',()=>videoWrap?.classList.remove('is-playing'));
 }

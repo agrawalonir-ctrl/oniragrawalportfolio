@@ -87,3 +87,21 @@ if('IntersectionObserver' in window){
   }),{threshold:.55});
   countEls.forEach(el=>countObserver.observe(el));
 }else countEls.forEach(runCount);
+
+
+// Keep the compact navigation keyboard- and touch-friendly.
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && nav?.classList.contains('open')){
+    nav.classList.remove('open');
+    menu?.setAttribute('aria-expanded','false');
+    if(menu)menu.textContent='☰';
+    menu?.focus();
+  }
+});
+document.addEventListener('click',event=>{
+  if(nav?.classList.contains('open') && !nav.contains(event.target) && !menu?.contains(event.target)){
+    nav.classList.remove('open');
+    menu?.setAttribute('aria-expanded','false');
+    if(menu)menu.textContent='☰';
+  }
+});

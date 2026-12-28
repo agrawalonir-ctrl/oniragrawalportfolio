@@ -24,23 +24,25 @@ document.documentElement.dataset.motion='ready';
 
 const video=document.querySelector('[data-scroll-video]');
 const videoWrap=video?.closest('.reel-video-wrap');
-if(video && 'IntersectionObserver' in window){
-  const videoObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting && entry.intersectionRatio>=.55){
-        video.muted=true;
-        const playPromise=video.play();
-        if(playPromise?.then)playPromise.then(()=>videoWrap?.classList.add('is-playing')).catch(()=>videoWrap?.classList.remove('is-playing'));
-      }else{
-        video.pause();
-        videoWrap?.classList.remove('is-playing');
-      }
+// Request autoplay with sound. Browsers may block audible autoplay until
+// the visitor interacts; native controls remain available as the fallback.
+if(video){
+  video.muted=false;
+  video.defaultMuted=false;
+  video.volume=1;
+  const attemptPlay=()=>{
+    const result=video.play();
+    if(result?.catch)result.catch(()=>{
+      // Do not force mute: let the visitor start playback with sound.
+      video.controls=true;
     });
-  },{threshold:[0,.2,.55,.8],rootMargin:'0px'});
-  videoObserver.observe(video);
+  };
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',attemptPlay,{once:true});
+  }else attemptPlay();
+  video.addEventListener('play',()=>videoWrap?.classList.add('is-playing'));
+  video.addEventListener('pause',()=>videoWrap?.classList.remove('is-playing'));
 }
-video?.addEventListener('play',()=>videoWrap?.classList.add('is-playing'));
-video?.addEventListener('pause',()=>videoWrap?.classList.remove('is-playing'));
 
 // GSAP is progressive enhancement: the page remains fully usable without the CDN.
 window.addEventListener('load',()=>{

@@ -24,31 +24,38 @@ document.documentElement.dataset.motion='ready';
 
 const video=document.querySelector('[data-scroll-video]');
 const videoWrap=video?.closest('.reel-video-wrap');
-// Start the reel when it enters the viewport and pause it when the visitor scrolls away.
-// Muted autoplay is required by iOS, Android and most desktop browser policies.
+// Muted inline autoplay is the only reliable autoplay mode across mobile browsers.
+// Retry when media becomes ready or the tab returns to the foreground.
 if(video){
   video.muted=true;
   video.defaultMuted=true;
   video.playsInline=true;
-  video.volume=1;
-  const playInView=()=>{
+  video.setAttribute('muted','');
+  video.setAttribute('playsinline','');
+  video.preload='auto';
+  const startPlayback=()=>{
+    if(document.visibilityState==='hidden')return;
     const attempt=video.play();
-    if(attempt?.catch)attempt.catch(()=>{});
+    if(attempt && typeof attempt.catch==='function')attempt.catch(()=>{});
   };
-  if('IntersectionObserver' in window){
-    const videoObserver=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting && entry.intersectionRatio>=0.5){
-          playInView();
-        }else if(!entry.isIntersecting){
-          video.pause();
+  const observer='IntersectionObserver' in window
+    ? new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(entry.isIntersecting && entry.intersectionRatio>=0.15){
+            startPlayback();
+          }else if(!entry.isIntersecting){
+            video.pause();
+          }
         }
-      });
-    },{threshold:[0,0.5,0.75]});
-    videoObserver.observe(video);
-  }else{
-    playInView();
-  }
+      },{threshold:[0,0.15,0.5]})
+    : null;
+  if(observer)observer.observe(video);
+  else startPlayback();
+  video.addEventListener('loadeddata',startPlayback,{once:true});
+  video.addEventListener('canplay',startPlayback);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible' && (!observer || video.getBoundingClientRect().top<innerHeight && video.getBoundingClientRect().bottom>0))startPlayback();
+  });
   video.addEventListener('play',()=>videoWrap?.classList.add('is-playing'));
   video.addEventListener('pause',()=>videoWrap?.classList.remove('is-playing'));
 }

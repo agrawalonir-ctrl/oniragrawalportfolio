@@ -172,3 +172,16 @@ document.addEventListener('click',event=>{
     if(menu)menu.textContent='☰';
   }
 });
+
+
+// Compact glass dock: show reading progress and mark the current section.
+const dockProgress=document.querySelector('.dock-progress i');
+const updateDockProgress=()=>{
+  if(!dockProgress)return;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const progress=max>0?Math.min(100,Math.max(0,scrollY/max*100)):0;
+  dockProgress.style.height=progress+'%';
+};
+addEventListener('scroll',updateDockProgress,{passive:true});
+addEventListener('resize',updateDockProgress);
+updateDockProgress();

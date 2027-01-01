@@ -1,2 +1,12 @@
 const nav=document.querySelector('#site-nav');const menu=document.querySelector('.menu-toggle');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.innerHTML=open?'CLOSE <span>−</span>':'MENU <span>+</span>';});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.innerHTML='MENU <span>+</span>';}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.innerHTML='MENU <span>+</span>';}});const video=document.querySelector('[data-scroll-video]');if(video){video.muted=true;video.defaultMuted=true;video.playsInline=true;const play=()=>{if(document.visibilityState==='visible'){const p=video.play();p?.catch(()=>{});}};const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting&&entry.intersectionRatio>.2)play();else if(!entry.isIntersecting)video.pause();}),{threshold:[0,.2,.5]}):null;if(observer)observer.observe(video);else play();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&video.getBoundingClientRect().top<innerHeight&&video.getBoundingClientRect().bottom>0)play();});}
 document.querySelectorAll('.faq-list details').forEach(item=>{item.addEventListener('toggle',()=>{if(item.open){document.querySelectorAll('.faq-list details').forEach(other=>{if(other!==item)other.open=false;});}});});
+
+const ruleItems=[...document.querySelectorAll('.rule-item')];
+const ruleVisuals=[...document.querySelectorAll('.rule-visual-card')];
+if(ruleItems.length&&ruleVisuals.length){
+ const setRule=(index)=>{ruleItems.forEach((el,i)=>el.classList.toggle('is-active',i===index));ruleVisuals.forEach((el,i)=>el.classList.toggle('active',i===index));};
+ if('IntersectionObserver'in window){
+  const ruleObserver=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible[0])setRule(Number(visible[0].target.dataset.rule));},{rootMargin:'-38% 0px -38% 0px',threshold:[0,.15,.35,.6]});
+  ruleItems.forEach(item=>ruleObserver.observe(item));
+ }else{window.addEventListener('scroll',()=>{let nearest=0,dist=Infinity;ruleItems.forEach((item,i)=>{const d=Math.abs(item.getBoundingClientRect().top-innerHeight*.45);if(d<dist){dist=d;nearest=i;}});setRule(nearest);},{passive:true});}
+}

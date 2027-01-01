@@ -9,3 +9,13 @@ const cursor=document.querySelector('.cursor-dot');if(cursor&&matchMedia('(point
 
 /* Re-render Tenor widgets after the timeline is in the DOM; embed script lazy-loads visible GIFs. */
 window.addEventListener('load',()=>{if(window.Tenor?.embed?.render)window.Tenor.embed.render();});
+
+/* Reveal editorial copy only when it enters the viewport */
+if(!reduced&&'IntersectionObserver'in window){
+ const copyObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('in-view');copyObserver.unobserve(entry.target);}
+ }),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.about-copy p,.experience-heading .eyebrow,.experience-heading h2,.project-info p,.scene-copy p').forEach(el=>copyObserver.observe(el));
+}else{
+ document.querySelectorAll('.about-copy p,.experience-heading .eyebrow,.experience-heading h2,.project-info p,.scene-copy p').forEach(el=>el.classList.add('in-view'));
+}

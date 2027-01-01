@@ -32,4 +32,4 @@
 .timeline-scene .meme-sub{display:block;margin-top:10px}
 .timeline-scene .scene-meme{transform:rotate(1deg) scale(.96)}
 .timeline-scene.active .scene-meme{transform:rotate(0) scale(1)}
-@media(max-width:600px){.prot iny-feature{padding-top:90px}.prot iny-hero{grid-template-columns:1fr;gap:28px;padding:50px 0}.protiny-hero h2{font-size:clamp(60px,14vw,90px)}.protiny-object{height:330px}.protiny-strip{justify-content:flex-start;padding-left:5vw;font-size:10px}.timeline-scene .scene-meme{min-height:210px}.timeline-scene .tenor-gif-embed{min-height:155px}}
+@media(max-width:600px){.protiny-feature{padding-top:90px}.protiny-hero{grid-template-columns:1fr;gap:28px;padding:50px 0}.protiny-hero h2{font-size:clamp(60px,14vw,90px)}.protiny-object{height:330px}.protiny-strip{justify-content:flex-start;padding-left:5vw;font-size:10px}.timeline-scene .scene-meme{min-height:210px}.timeline-scene .tenor-gif-embed{min-height:155px}}

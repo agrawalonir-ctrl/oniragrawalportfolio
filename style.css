@@ -33,3 +33,45 @@
 .timeline-scene .scene-meme{transform:rotate(1deg) scale(.96)}
 .timeline-scene.active .scene-meme{transform:rotate(0) scale(1)}
 @media(max-width:600px){.protiny-feature{padding-top:90px}.protiny-hero{grid-template-columns:1fr;gap:28px;padding:50px 0}.protiny-hero h2{font-size:clamp(60px,14vw,90px)}.protiny-object{height:330px}.protiny-strip{justify-content:flex-start;padding-left:5vw;font-size:10px}.timeline-scene .scene-meme{min-height:210px}.timeline-scene .tenor-gif-embed{min-height:155px}}
+
+/* Honey-inspired dark art direction — original Onir identity */
+:root{--paper:#000;--ink:#f5f5f5;--muted:#858585;--line:#303030;--lime:#171717;--orange:#ff3b30}
+html{background:#000;color:#f5f5f5;scroll-behavior:smooth}
+body{background:#000;color:#f5f5f5;font-family:'Manrope',Arial,sans-serif}
+.site-header{background:rgba(0,0,0,.88);color:#f5f5f5;border-bottom:1px solid #303030;backdrop-filter:blur(16px)}
+.site-header.scrolled{background:rgba(0,0,0,.96)}
+.site-header nav a,.brand,.menu-toggle{color:#f5f5f5}
+.availability{color:#aaa}.availability i{background:#ff3b30}
+.chapter,.chapter-paper,.chapter-dark,.chapter-lime,.chapter-orange,.chapter-cinema{background:#000!important;color:#f5f5f5!important}
+.chapter-top,.chapter-dark .chapter-top,.chapter-cinema .chapter-top{border-color:#303030;color:#858585}
+.eyebrow,.fine-print,.brand-row>div>p:first-child,.project-info>span,.timeline-note{color:#888!important}
+.hero-description,.about-copy p,.project-info p,.scene-copy p,.contact-intro{color:#aaa}
+.hero-title,.experience-heading h2,.about-title h2,.capabilities h2,.philosophy-head h2,.projects-heading h2,.workflow h2,.manifesto h2,.timeline-intro h2,.contact h2,.brand-row h3,.project-info h3,.scene-copy h3,.capability-columns h3,.workflow-grid h3,.philosophy-step h3{font-family:'Manrope',Arial,sans-serif;letter-spacing:-.075em}
+.hero-title .stroke{-webkit-text-stroke:1.4px #f5f5f5}
+.hero-title .period,.timeline-intro h2 em,.contact h2 em,.philosophy-step h3 span{color:#ff3b30}
+.experience-heading h2 em,.philosophy-head h2 em,.manifesto h2 em,.about-title h2 em,.projects-heading h2 em,.workflow h2 em{color:#777}
+.marquee{background:#111;color:#f5f5f5;border-color:#303030;transform:none}.marquee-track b{color:#ff3b30}
+.brand-row,.philosophy-step,.manifesto-list p,.project,.contact-grid>a{border-color:#303030}
+.brand-row:hover{background:#0d0d0d;padding-left:20px}.brand-arrow,.brand-count{color:#ff3b30}
+.about-image img,.hero-portrait{filter:grayscale(1);mix-blend-mode:normal}
+.about-stamp{border-color:#555;color:#f5f5f5}
+.capability-columns,.capability-columns article,.workflow-grid{border-color:#303030}
+.capability-columns article>span,.capability-foot,.workflow-grid article>span{color:#ff3b30}
+.capability-columns li{border-color:#303030;color:#ddd}
+.philosophy-step>span,.philosophy-step>b,.manifesto-list p span{color:#777}
+.manifesto-list p{color:#555}.manifesto-list p.active,.manifesto-list p:hover{color:#fff}
+.project-art{background:#151515!important;color:#f5f5f5!important;border:1px solid #303030}.project-art>b{color:#fff}
+.project-tags{color:#999}.workflow-grid article{border-color:#303030}.workflow-grid p{color:#aaa}
+.scene-date{color:#ff3b30}.timeline-list{border-color:#303030}.timeline-scene{border-color:#303030}
+.timeline-scene:before{background:#000;border-color:#666}.timeline-scene.active:before{background:#ff3b30;border-color:#ff3b30}
+.timeline-progress{background:#303030}.progress-fill{background:#ff3b30}
+.scene-meme,.meme-idiots,.meme-srk,.meme-deadline,.meme-herapheri,.meme-celebrate,.meme-business,.meme-mastermind,.meme-next{background:#111!important;color:#fff!important;border:1px solid #303030}
+.timeline-scene .meme-label,.timeline-scene .meme-sub{color:#aaa}
+.timeline-scene .tenor-gif-embed{background:#111;min-height:190px}
+.contact-grid>a:hover{color:#ff3b30}.contact-grid>a:hover b,.contact-grid>a:hover i{color:#ff3b30}
+.text-link{border-color:#555}.text-link:hover{color:#ff3b30;border-color:#ff3b30}
+.site-footer{border-color:#303030;color:#888}.site-footer .brand{color:#fff}
+.cursor-dot{background:#ff3b30;mix-blend-mode:screen}
+a,button{transition:color .25s,border-color .25s,background .25s}
+@media(max-width:850px){.site-header nav{background:#000;border-color:#303030}.site-header nav a{color:#fff}}
+@media(max-width:600px){.timeline-scene .scene-meme{min-height:190px}.timeline-scene .tenor-gif-embed{min-height:150px}}

@@ -10,3 +10,91 @@
 .contact-icon .icon-fill{fill:currentColor;stroke:none}
 .contact-links a:hover .contact-icon{border-color:var(--accent,#b8d879);color:var(--accent,#b8d879)}
 @media(max-width:700px){.contact-links a{grid-template-columns:27px 82px 1fr 16px;gap:9px}.contact-icon{width:24px;height:24px}}
+
+/* Honey-inspired portfolio refresh: bold editorial type, playful motion, original Indian pop-culture copy */
+:root{--honey-ink:#171717;--honey-yellow:#e9f36a;--honey-blue:#4d62ef;--honey-orange:#ff704d;--honey-pink:#f5a9c7}
+.site-header nav{gap:clamp(14px,2.1vw,30px)}
+.site-header nav a{position:relative}
+.site-header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--ink);transition:right .25s ease}
+.site-header nav a:hover:after{right:0}
+.hero{padding-top:34px}
+.hero-main{padding-top:78px;padding-bottom:72px}
+.hero h1{font-size:clamp(86px,13.4vw,184px);letter-spacing:-.11em}
+.hero-intro{max-width:590px}
+.honey-marquee{overflow:hidden;background:var(--honey-yellow);color:#151515;transform:rotate(-1.1deg) scale(1.015);margin:8px 0 20px;padding:17px 0;border-top:1px solid #151515;border-bottom:1px solid #151515}
+.honey-marquee-track{display:flex;align-items:center;justify-content:space-around;gap:35px;width:max-content;white-space:nowrap;animation:honey-marquee 28s linear infinite;font:800 clamp(17px,2.1vw,27px) Manrope,sans-serif;letter-spacing:-.06em}
+.honey-marquee-track b{font-size:26px;color:var(--honey-orange)}
+@keyframes honey-marquee{to{transform:translateX(-50%)}}
+.process-section{background:#171816;color:#f5f5f2}
+.process-section .section-label{border-color:#454740;color:#a9aaa2}
+.process-section .section-label span:first-child{color:#f5f5f2}
+.process-intro{display:grid;grid-template-columns:1fr .55fr;gap:8%;align-items:end;margin:58px 0 48px}
+.process-intro .section-heading{margin:0;font-size:clamp(58px,8vw,105px)}
+.process-intro .section-heading span{color:var(--honey-yellow)}
+.process-intro>p{max-width:410px;color:#c4c5bd;font-size:14px;line-height:1.85;margin:0 0 8px}
+.process-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.process-card{position:relative;min-height:370px;padding:24px;overflow:hidden;color:#171717;display:flex;flex-direction:column;align-items:flex-start}
+.process-card>span{font-size:9px;letter-spacing:.12em}
+.process-card h3{position:relative;z-index:1;margin:auto 0 15px;font-size:clamp(40px,5.2vw,70px);line-height:.86;letter-spacing:-.09em}
+.process-card p{position:relative;z-index:1;max-width:290px;font-size:13px;line-height:1.65;margin:0 0 22px}
+.process-card small{font:8px 'DM Mono',monospace;letter-spacing:.08em}
+.process-card-yellow{background:var(--honey-yellow)}
+.process-card-blue{background:#8d9aff}
+.process-card-orange{background:#ff987e}
+.process-stamp{position:absolute;right:18px;top:44px;width:90px;height:90px;border:1px solid #171717;border-radius:50%;display:grid;place-items:center;font-size:60px;font-weight:300;transform:rotate(12deg)}
+.process-card-blue .process-stamp{border-radius:10px;transform:rotate(14deg)}
+.process-card-orange .process-stamp{font-size:55px}
+.meme-section{background:#f0eee8}
+.meme-heading{display:grid;grid-template-columns:1fr .48fr;gap:8%;align-items:end;margin:60px 0 42px}
+.meme-heading .eyebrow{color:#555}
+.meme-heading h2{font-size:clamp(60px,8.6vw,112px);line-height:.87;letter-spacing:-.095em;margin:20px 0 0}
+.meme-heading h2 span{color:var(--honey-blue)}
+.meme-heading>p{font-size:14px;line-height:1.8;color:#66665f;max-width:350px;margin:0 0 8px}
+.meme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.meme-card{position:relative;min-height:290px;padding:25px 27px;overflow:hidden;color:#171717;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.meme-card:hover{transform:translateY(-6px) rotate(-.4deg)}
+.meme-card .mono{font:9px 'DM Mono',monospace;letter-spacing:.12em}
+.meme-card h3{position:relative;z-index:1;font-size:clamp(31px,4vw,54px);line-height:.96;letter-spacing:-.075em;max-width:430px;margin:48px 0 13px}
+.meme-card p{position:relative;z-index:1;max-width:390px;font-size:13px;line-height:1.65;margin:0 0 22px}
+.meme-card small{position:relative;z-index:1;font:8px 'DM Mono',monospace;letter-spacing:.09em}
+.meme-number{position:absolute;right:15px;top:4px;font-size:140px;line-height:1;font-weight:800;letter-spacing:-.12em;opacity:.08}
+.meme-red{background:#ff725f}.meme-yellow{background:#e9f36a}.meme-blue{background:#aab5ff}.meme-pink{background:#f4b6d0}
+.meme-footnote{font-size:8px;color:#77766f;margin-top:22px;letter-spacing:.08em}
+.faq-section{background:#e5e4de}
+.faq-layout{display:grid;grid-template-columns:.8fr 1fr;gap:10%;padding-top:60px}
+.faq-layout .section-heading{margin:0;font-size:clamp(58px,7.5vw,100px)}
+.faq-layout .section-heading span{color:var(--honey-blue)}
+.faq-list{border-top:1px solid #bfc0b8}
+.faq-list details{border-bottom:1px solid #bfc0b8}
+.faq-list summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:21px 0;cursor:pointer;list-style:none;font-size:clamp(15px,1.6vw,19px);font-weight:600;letter-spacing:-.03em}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary b{font-size:24px;font-weight:400;transition:transform .2s}
+.faq-list details[open] summary b{transform:rotate(45deg)}
+.faq-list details p{max-width:540px;color:#66665f;font-size:13px;line-height:1.75;margin:0;padding:0 30px 20px 0}
+.contact-section{position:relative;overflow:hidden}
+.contact-section:after{content:"HELLO!";position:absolute;right:-.04em;bottom:80px;font-size:clamp(110px,24vw,330px);font-weight:800;letter-spacing:-.12em;color:rgba(255,255,255,.035);pointer-events:none}
+.contact-section>*{position:relative;z-index:1}
+.contact-section>.eyebrow{color:var(--honey-yellow)}
+.contact-section h2 span{color:var(--honey-yellow)}
+.contact-links a{transition:padding .2s ease,color .2s ease}
+.contact-links a:hover{padding-left:8px;color:var(--honey-yellow)}
+@media(max-width:760px){
+ .site-header nav{gap:18px}
+ .hero-main{padding-top:52px}
+ .honey-marquee{margin:0 0 12px;padding:13px 0}
+ .process-intro,.meme-heading,.faq-layout{grid-template-columns:1fr;gap:24px}
+ .process-intro{margin:45px 0 32px}
+ .process-cards{grid-template-columns:1fr}
+ .process-card{min-height:300px}
+ .meme-heading{margin:45px 0 30px}
+ .meme-grid{grid-template-columns:1fr}
+ .meme-card{min-height:250px}
+ .faq-layout{padding-top:42px}
+}
+@media(max-width:430px){
+ .hero h1{font-size:clamp(76px,20vw,112px)}
+ .process-card h3{font-size:58px}
+ .meme-card h3{font-size:39px}
+ .meme-card{padding:21px;min-height:245px}
+}
+@media(prefers-reduced-motion:reduce){.honey-marquee-track{animation:none}}

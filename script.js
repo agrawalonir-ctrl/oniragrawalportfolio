@@ -6,3 +6,6 @@ const updateProgress=()=>{if(!progress)return;const section=document.querySelect
 const manifesto=[...document.querySelectorAll('.manifesto-list p')];if(manifesto.length&&'IntersectionObserver'in window){const mObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active');else e.target.classList.remove('active');}),{threshold:.8});manifesto.forEach(p=>mObs.observe(p));}
 const header=document.querySelector('.site-header');window.addEventListener('scroll',()=>{header?.classList.toggle('scrolled',scrollY>40);},{passive:true});
 const cursor=document.querySelector('.cursor-dot');if(cursor&&matchMedia('(pointer:fine)').matches){window.addEventListener('mousemove',e=>{cursor.style.opacity='1';cursor.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';},{passive:true});document.querySelectorAll('a,button').forEach(el=>el.addEventListener('mouseenter',()=>cursor.style.transform+=' scale(2.4)'));}
+
+/* Re-render Tenor widgets after the timeline is in the DOM; embed script lazy-loads visible GIFs. */
+window.addEventListener('load',()=>{if(window.Tenor?.embed?.render)window.Tenor.embed.render();});
